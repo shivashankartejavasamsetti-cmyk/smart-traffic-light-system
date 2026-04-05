@@ -3,7 +3,7 @@ import random
 
 class SmartTrafficLight:
     def __init__(self):
-        # Initial green light durations (in seconds)
+         
         self.green_times = {
             "North-South": 30,
             "East-West": 30
