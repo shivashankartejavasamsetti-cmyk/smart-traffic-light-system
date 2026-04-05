@@ -1,0 +1,46 @@
+import time
+import random
+
+class SmartTrafficLight:
+    def __init__(self):
+        # Initial green light durations (in seconds)
+        self.green_times = {
+            "North-South": 30,
+            "East-West": 30
+        }
+
+    def get_traffic_density(self):
+        # Simulate traffic density (cars per minute)
+        return {
+            "North-South": random.randint(10, 50),
+            "East-West": random.randint(10, 50)
+        }
+
+    def adjust_timings(self, density):
+        total_density = density["North-South"] + density["East-West"]
+
+        # Proportional allocation of green light time (total cycle = 60s)
+        self.green_times["North-South"] = int((density["North-South"] / total_density) * 60)
+        self.green_times["East-West"] = int((density["East-West"] / total_density) * 60)
+
+    def run_cycle(self, cycle):
+        density = self.get_traffic_density()
+        print(f"\n--- Cycle {cycle+1} ---")
+        print(f"Traffic Density: {density}")
+
+        self.adjust_timings(density)
+        print(f"Adjusted Green Times: {self.green_times}")
+
+        # Simulate traffic light cycle
+        print("North-South GREEN")
+        time.sleep(self.green_times["North-South"])
+        print("North-South RED")
+
+        print("East-West GREEN")
+        time.sleep(self.green_times["East-West"])
+        print("East-West RED")
+
+if __name__ == "__main__":
+    system = SmartTrafficLight()
+    for cycle in range(3):  # Run 3 cycles
+        system.run_cycle(cycle)
